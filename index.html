@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alight Motion APK: Create Professional Videos with Ease</title>
+<meta name="description" content="Alight Motion is a powerful mobile motion graphics and video editing app with keyframe animation, multi-layer editing, visual effects, and flexible export options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0a14;
+    --panel:#141025;
+    --violet:#7c5cff;
+    --cyan:#23e0c8;
+    --pink:#ff5c93;
+    --amber:#ffb23e;
+    --mist:#a39fc0;
+    --line:rgba(255,255,255,.08);
+    --card:rgba(255,255,255,.035);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--ink);
+    color:#ece9ff;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- HEADER (one line) ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;
+    padding:.85rem clamp(1rem,4vw,3.5rem);
+    background:rgba(12,10,20,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:'Sora';font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+  .mark{
+    width:30px;height:30px;border-radius:9px;
+    background:conic-gradient(from 140deg,var(--violet),var(--cyan),var(--pink),var(--violet));
+    display:grid;place-items:center;flex-shrink:0;
+    box-shadow:0 0 22px rgba(124,92,255,.55);
+  }
+  .mark span{width:9px;height:9px;background:#0c0a14;border-radius:50%}
+  .brand b{background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{display:flex;gap:1.6rem;font-size:.85rem;color:var(--mist);font-weight:500}
+  nav a:hover{color:var(--cyan)}
+  @media(max-width:760px){nav{display:none}}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,6vw,5rem);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(circle at 18% 20%,rgba(124,92,255,.28),transparent 45%),
+      radial-gradient(circle at 82% 30%,rgba(35,224,200,.2),transparent 42%),
+      radial-gradient(circle at 60% 90%,rgba(255,92,147,.18),transparent 45%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--cyan);font-weight:600;margin-bottom:1.4rem;
+    padding:.35rem .8rem;border:1px solid var(--line);border-radius:99px;
+    background:var(--card);
+  }
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(35,224,200,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(35,224,200,0)}100%{box-shadow:0 0 0 0 rgba(35,224,200,0)}}
+  .hero h1{
+    font-size:clamp(2.3rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.03em;
+    max-width:16ch;
+  }
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--violet),var(--cyan) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mist);font-size:clamp(1rem,2vw,1.18rem);max-width:54ch;margin:1.6rem 0 2.2rem}
+  .hero p a.inline{color:var(--cyan);font-weight:600;border-bottom:1px solid rgba(35,224,200,.4)}
+  .hero p a.inline:hover{border-color:var(--cyan)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.95rem 1.8rem;border-radius:13px;font-weight:700;font-family:'Sora';
+    font-size:.95rem;
+    background:linear-gradient(100deg,var(--violet),var(--pink));
+    box-shadow:0 14px 40px rgba(124,92,255,.4);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(124,92,255,.55)}
+  .btn svg{width:16px;height:16px}
+
+  /* timeline visual signature */
+  .timeline{
+    margin-top:3.2rem;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+    padding:1.1rem 1.1rem 1.3rem;
+  }
+  .tl-head{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mist);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem}
+  .track{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+  .track:last-child{margin-bottom:0}
+  .tk-label{width:84px;flex-shrink:0;font-size:.72rem;color:var(--mist);font-family:'Sora'}
+  .tk-bar{flex:1;height:14px;border-radius:7px;position:relative;overflow:hidden;background:rgba(255,255,255,.05)}
+  .tk-fill{position:absolute;top:0;bottom:0;border-radius:7px}
+  .key{position:absolute;width:9px;height:9px;top:50%;transform:translate(-50%,-50%) rotate(45deg);background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.7)}
+  .f1{left:6%;width:60%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+  .f2{left:30%;width:45%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+  .f3{left:14%;width:70%;background:linear-gradient(90deg,var(--pink),var(--amber))}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(3rem,6vw,4.5rem) 0}
+  .label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);font-weight:600;margin-bottom:.9rem;font-family:'Sora'}
+  h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1.1rem}
+  h3{font-size:1.15rem;font-weight:600;margin-bottom:.5rem;color:#fff}
+  .lead{color:var(--mist);max-width:62ch;margin-bottom:.8rem}
+  p+p{margin-top:1rem}
+  .body p{color:#cfcce8}
+
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:2rem}
+  .fcard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:1.5rem;transition:transform .25s,border-color .25s,background .25s;
+    position:relative;overflow:hidden;
+  }
+  .fcard::after{content:"";position:absolute;top:-40%;right:-40%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.25),transparent 70%);opacity:0;transition:opacity .3s}
+  .fcard:hover{transform:translateY(-5px);border-color:rgba(124,92,255,.4);background:rgba(124,92,255,.06)}
+  .fcard:hover::after{opacity:1}
+  .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:1rem;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .ico svg{width:22px;height:22px;stroke-width:1.7}
+  .fcard p{color:var(--mist);font-size:.92rem}
+
+  /* table */
+  .tbl-wrap{margin-top:2rem;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  thead{background:linear-gradient(90deg,rgba(124,92,255,.18),rgba(35,224,200,.1))}
+  th{text-align:left;padding:1rem 1.3rem;font-family:'Sora';font-weight:600;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+  td{padding:.95rem 1.3rem;border-top:1px solid var(--line);color:#cfcce8}
+  tbody tr:hover{background:rgba(255,255,255,.025)}
+  td:first-child{font-weight:600;color:#fff;font-family:'Sora'}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:1.5rem}}
+
+  /* benefit list */
+  .blist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem;margin-top:1.6rem}
+  .blist li{display:flex;gap:.7rem;align-items:flex-start;padding:.85rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:.92rem;color:#dad7f0}
+  .chk{flex-shrink:0;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;margin-top:1px}
+  .chk svg{width:12px;height:12px;stroke:#0c0a14;stroke-width:3}
+
+  /* tips */
+  .tipband{background:linear-gradient(180deg,var(--panel),rgba(20,16,37,.4));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* conclusion / faq feel */
+  .faq{display:grid;gap:.8rem;margin-top:1.5rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:1.1rem 1.3rem}
+  summary{font-family:'Sora';font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:#fff}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;color:var(--cyan);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--mist);margin-top:.7rem;font-size:.93rem}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:linear-gradient(180deg,rgba(20,16,37,.6),var(--ink));
+    border-top:1px solid var(--line);
+    padding:clamp(2.5rem,5vw,3.5rem) 0 2rem;
+  }
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-start}
+  .foot-brand{max-width:34ch}
+  .foot-brand p{color:var(--mist);font-size:.9rem;margin-top:.8rem}
+  .social{display:flex;gap:.7rem;margin-top:.4rem}
+  .social a{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:var(--card);border:1px solid var(--line);transition:.25s;color:var(--mist);
+  }
+  .social a:hover{transform:translateY(-4px);color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--violet),var(--pink))}
+  .social svg{width:19px;height:19px}
+  .foot-links{display:flex;gap:3rem;flex-wrap:wrap}
+  .fl-col h4{font-family:'Sora';font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:.9rem}
+  .fl-col a{display:block;color:var(--mist);font-size:.88rem;margin-bottom:.55rem;transition:.2s}
+  .fl-col a:hover{color:var(--cyan)}
+  .copy{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);text-align:center;color:var(--mist);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#top" class="brand"><span class="mark"><span></span></span>Motion<b>Alight</b></a>
+  <nav>
+    <a href="#what">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#creators">For Creators</a>
+    <a href="#tips">Tips</a>
+  </nav>
+  <a href="https://motionalightdl.com/" class="btn" style="padding:.6rem 1.2rem;font-size:.82rem">Get App</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="pulse"></span>Motion graphics · keyframe editing</span>
+    <h1>Move every <em>frame</em> like a pro, right from your phone.</h1>
+    <p>The <a href="https://motionalightdl.com/" class="inline">Alight Motion</a> app brings desktop-grade animation and visual effects to mobile. Build layered projects, set keyframes, and export clean, share-ready video without ever opening a computer.</p>
+    <div class="cta-row">
+      <a href="https://motionalightdl.com/" class="btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+        Download Now
+      </a>
+      <span style="color:var(--mist);font-size:.85rem">Android · iOS · Free to start</span>
+    </div>
+
+    <!-- signature timeline -->
+    <div class="timeline" aria-hidden="true">
+      <div class="tl-head"><span>Project Timeline</span><span>00:00 — 00:15</span></div>
+      <div class="track"><span class="tk-label">Graphics</span><div class="tk-bar"><div class="tk-fill f1"></div><span class="key" style="left:6%"></span><span class="key" style="left:66%"></span></div></div>
+      <div class="track"><span class="tk-label">Effects</span><div class="tk-bar"><div class="tk-fill f2"></div><span class="key" style="left:30%"></span><span class="key" style="left:75%"></span></div></div>
+      <div class="track"><span class="tk-label">Text</span><div class="tk-bar"><div class="tk-fill f3"></div><span class="key" style="left:14%"></span><span class="key" style="left:84%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section id="what" class="body">
+  <div class="wrap">
+    <p class="label">What is it</p>
+    <h2>A motion graphics studio that fits in your pocket</h2>
+    <p class="lead">Alight Motion is a mobile-based motion graphics and video editing application built for Android and iOS. It lets you edit videos, add visual effects, create animations, insert text, and apply professional transitions without expensive desktop software.</p>
+    <div class="split" style="margin-top:1.5rem">
+      <p>Unlike many traditional mobile editors, Alight Motion leans heavily into animation and motion graphics. You can work with multiple layers, keyframe animations, vector graphics, and advanced effects usually reserved for professional editing programs.</p>
+      <p>That depth is why social media creators, video editors, designers, and influencers rely on it to produce engaging content straight from their mobile devices — and why short-form platforms like TikTok, Instagram, YouTube Shorts, and Facebook are full of edits made entirely on a phone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="body">
+  <div class="wrap">
+    <p class="label">Key features</p>
+    <h2>Built for full creative control</h2>
+    <p class="lead">A rich collection of editing tools helps you create visually striking videos while keeping every detail in your hands.</p>
+    <div class="feature-grid">
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7c5cff"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="11" width="18" height="6" rx="1"/><rect x="3" y="19" width="11" height="2" rx="1"/></svg></div>
+        <h3>Multiple Layers</h3>
+        <p>Stack graphics, video, audio, text, and effects to build complex projects with no limits on creativity.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#23e0c8"><path d="M4 12h4l2-7 4 14 2-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Keyframe Animation</h3>
+        <p>Control movement, rotation, scaling, and opacity to craft smooth animations and seamless transitions.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5c93"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z" stroke-linejoin="round"/></svg></div>
+        <h3>Visual Effects</h3>
+        <p>A large library of advanced effects gives any project a cinematic, professional, and engaging finish.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb23e"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18" fill="#ffb23e" opacity=".3"/></svg></div>
+        <h3>Color Correction</h3>
+        <p>Adjust brightness, contrast, saturation, and balance to lock in a consistent, polished visual style.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7c5cff"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Export Options</h3>
+        <p>Export in multiple formats and resolutions for social media, presentations, promos, and personal projects.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#23e0c8"><path d="M4 16l5-5 4 4 7-7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="16" r="1.5" fill="#23e0c8"/></svg></div>
+        <h3>Vector Graphics</h3>
+        <p>Design scalable, crisp visuals that hold their quality at any size — no pixelation, no compromise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="body">
+  <div class="wrap">
+    <p class="label">At a glance</p>
+    <h2>Features overview</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Multi-Layer Editing</td><td>Edit videos, audio, graphics, and text simultaneously</td></tr>
+          <tr><td>Keyframe Animation</td><td>Create smooth motion and animations</td></tr>
+          <tr><td>Visual Effects</td><td>Apply advanced effects and filters</td></tr>
+          <tr><td>Color Adjustment</td><td>Improve video quality through color correction</td></tr>
+          <tr><td>Text Animation</td><td>Design animated titles and captions</td></tr>
+          <tr><td>Export Support</td><td>Export videos in different resolutions and formats</td></tr>
+          <tr><td>Vector Graphics</td><td>Create scalable designs without quality loss</td></tr>
+          <tr><td>Motion Blur</td><td>Add realistic movement effects</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CREATORS -->
+<section id="creators" class="tipband body">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="label">Why creators choose it</p>
+        <h2>Fast tools, professional results</h2>
+        <p>Modern content creation needs editing tools that deliver professional results quickly. Alight Motion combines an easy interface with advanced functionality — beginners learn the basics fast, while professionals lean on keyframes, motion graphics, and layered editing.</p>
+        <p>Portability seals it. You can edit anywhere without a desktop, save time, and publish faster.</p>
+      </div>
+      <div>
+        <p class="label">Social-first by design</p>
+        <h2>Made for the feed</h2>
+        <p>Social platforms keep rewarding engaging video. Smooth transitions, animations, and attractive effects naturally pull more attention from viewers.</p>
+        <p>With just a smartphone you can produce trending edits, promotional videos, product showcases, and educational content — all while sharpening your storytelling and visual presentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="body">
+  <div class="wrap">
+    <p class="label">The payoff</p>
+    <h2>Benefits of using Alight Motion</h2>
+    <p class="lead">There are plenty of reasons millions of users worldwide keep this app on their home screen.</p>
+    <ul class="blist">
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Easy-to-use interface for beginners</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Advanced editing tools for professionals</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>High-quality motion graphics creation</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Support for multiple layers</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Flexible export options</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Large collection of visual effects</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Professional animation capabilities</li>
+      <li><span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Suitable for social media content</li>
+    </ul>
+  </div>
+</section>
+
+<!-- UX + TIPS -->
+<section id="tips" class="tipband body">
+  <div class="wrap split">
+    <div>
+      <p class="label">Experience</p>
+      <h2>Simple where it counts, powerful where it matters</h2>
+      <p>The interface balances simplicity and functionality. Key tools are organized for quick access, and the timeline editor displays layers clearly so you can arrange clips, effects, and animations efficiently with full control.</p>
+      <p>Regular updates keep things sharp — new features, better performance, and steady fixes for technical issues.</p>
+    </div>
+    <div>
+      <p class="label">Pro tips</p>
+      <h2>Edit smarter, not harder</h2>
+      <p>Plan your project before editing: organize clips and define the style you want. Use transitions carefully to keep viewing smooth, and avoid overusing effects — heavy editing distracts from the content.</p>
+      <p>Apply color correction consistently across the whole project for a unified look, then preview the video a few times before exporting to catch mistakes or last improvements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION as FAQ-style -->
+<section class="body">
+  <div class="wrap">
+    <p class="label">Wrapping up</p>
+    <h2>The takeaway</h2>
+    <p class="lead">Alight Motion has established itself as one of the leading mobile video editing and motion graphics apps available today. Its mix of advanced features, friendly design, and professional capabilities suits creators of every skill level — whether you're making social media videos, animations, promotional content, or personal projects.</p>
+    <div class="faq">
+      <details open>
+        <summary>Is Alight Motion good for beginners?</summary>
+        <p>Yes. The interface is built to balance simplicity and functionality, so newcomers can learn the basic editing features quickly while still having room to grow into advanced tools.</p>
+      </details>
+      <details>
+        <summary>What makes it different from other mobile editors?</summary>
+        <p>Its heavy focus on animation and motion graphics — multiple layers, keyframe animation, vector graphics, and advanced effects usually found only in professional desktop programs.</p>
+      </details>
+      <details>
+        <summary>Can I export in high quality?</summary>
+        <p>Yes. You can export projects in multiple formats and resolutions, making them suitable for social media, presentations, promotional videos, and personal projects.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="mark"><span></span></span>Motion<b>Alight</b></a>
+        <p>Create professional videos, animations, and motion graphics directly from your mobile device. Built for creators who move fast.</p>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.4-5.1a2.6 2.6 0 00-1.8-1.8C19.1 4.6 12 4.6 12 4.6s-7.1 0-8.8.5A2.6 2.6 0 001.4 6.9C1 8.5 1 12 1 12s0 3.5.4 5.1a2.6 2.6 0 001.8 1.8c1.7.5 8.8.5 8.8.5s7.1 0 8.8-.5a2.6 2.6 0 001.8-1.8C23 15.5 23 12 23 12zM9.8 15.3V8.7l5.7 3.3z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2 1.6 3.7 3.6 4.1v2.6c-1.3 0-2.6-.4-3.6-1.1v6.6a5.7 5.7 0 11-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 102.1 2.9V3z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-5 6H3l7-9L2 3h6l4 5z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-links">
+        <div class="fl-col">
+          <h4>Explore</h4>
+          <a href="#what">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#creators">For Creators</a>
+          <a href="#tips">Editing Tips</a>
+        </div>
+        <div class="fl-col">
+          <h4>Get Started</h4>
+          <a href="https://motionalightdl.com/">Download App</a>
+          <a href="#features">Tools</a>
+          <a href="#top">Back to Top</a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 MotionAlight. All rights reserved. A guide to professional mobile video editing.</div>
+  </div>
+</footer>
+
+</body>
+</html>
